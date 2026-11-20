@@ -298,10 +298,12 @@ not authorised for (e.g. sidelink/A2X — **Elevation of Privilege**), or deny
 service. Also supplies injection points (e.g. *CU to DU RRC Information*) usable
 with the trace mechanism for exfiltration.
 
-**UE Context Release — I, D.** Releasing a UE's context/radio resources denies
-service (**DoS**); the release path additionally carries an
-information-disclosure facet.
-> **TODO:** name the disclosed information and the boundary crossed, or drop the I mark.
+**UE Context Release — I, D.** Releasing a UE's context and radio resources denies
+service (**DoS**). The release command can also include an RRC container delivered
+to the UE over the air, giving the CU-CP the same covert exfiltration channel as
+DL RRC Message Transfer (**Information Disclosure**). Through it the CU-CP can
+embed CU-CP-held data, such as a victim's user-plane keys, and push it across the
+RAN boundary to an attacker-controlled receiver.
 
 **Broadcast / Multicast Context Release — D.** Releasing MBS contexts denies MBS
 service (DoS).

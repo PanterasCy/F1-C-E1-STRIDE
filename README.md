@@ -19,9 +19,9 @@ specification-conformant messages so that the findings hold for **any
   the derived (composite) attacks.
 - **`stride-analysis/stride_stats.py`** — script that reproduces the finding
   counts from the analysis.
-- **`attacks/`** — one document per implemented attack, describing the
-  mechanism, the E1AP/F1AP message flow it abuses, and the observed effect.
-  See [`attacks/README.md`](attacks/README.md).
+- **`IMPLEMENTED_ATTACKS.md`** — the implemented and validated attacks, split into
+  those mounted directly from a single procedure and those that chain several
+  procedures, each with the abused E1AP/F1AP procedure and the observed effect.
 
 ## Findings and attacks
 
