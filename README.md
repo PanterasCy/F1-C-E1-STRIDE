@@ -22,6 +22,24 @@ specification-conformant messages so that the findings hold for **any
 - **`IMPLEMENTED_ATTACKS.md`** — the implemented and validated attacks, split into
   those mounted directly from a single procedure and those that chain several
   procedures, each with the abused E1AP/F1AP procedure and the observed effect.
+- **`videos/`** — screen recordings of five attacks running end to end in the
+  testbed, each mapped to the paper section that describes it. See
+  [`videos/README.md`](videos/README.md).
+
+## Demonstration videos
+
+The [`videos/`](videos) directory contains unedited recordings of five attacks,
+mapped to their paper sections:
+
+| Video | Attack | Paper section |
+|---|---|---|
+| `ue-release-detailed.mp4` | Targeted DoS via UE Context Release | §6.2 |
+| `f1-reset-detailed.mp4` | Cell-wide DoS via F1 Reset | §6.2 |
+| `Res_Ex.mp4` | CU-UP Resource Exhaustion | §6.2 |
+| `relay_demo.mp4` | User-plane relay / F1-U MitM | §6.3 |
+| `u2n-relay-detailed.mp4` | U2N relay (plane-segmentation bypass) | §8 |
+
+Full descriptions are in [`videos/README.md`](videos/README.md).
 
 ## Findings and attacks
 
