@@ -25,8 +25,9 @@ specification-conformant messages so that the findings hold for **any
 - **`videos/`** — screen recordings of five attacks running end to end in the
   testbed, each mapped to the paper section that describes it. See
   [`videos/README.md`](videos/README.md).
-- **`pcaps.zip`** — the per-interface packet captures (N3, F1-U, F1-C, E1) recorded
-  while the attacks run, one folder per attack (see below).
+- **`pcaps/`** — control-plane captures confirming the user-plane relay ran with
+  NEA2 ciphering and NIA2 integrity protection enabled. See
+  [`pcaps/README.md`](pcaps/README.md).
 
 ## Demonstration videos
 
@@ -45,35 +46,14 @@ Full descriptions are in [`videos/README.md`](videos/README.md).
 
 ## Packet captures
 
-The per-interface packet captures (N3, F1-U, F1-C, E1) recorded during each attack
-are bundled in [`pcaps.zip`](pcaps.zip) (~36 MB compressed; ~1.1 GB uncompressed,
-mostly highly compressible iperf traffic). The archive is organized one folder per
-attack, each with a `README.md`, mapped to the paper sections:
-
-| Folder | Attack | Paper section | Captures |
-|---|---|---|---|
-| `f1-reset/` | Cell-wide DoS via F1 Reset | §6.2 | core, e1, f1u |
-| `ue-release/` | Targeted DoS via UE Context Release | §6.2 | e1, f1u |
-| `resource-exhaustion/` | CU-UP Resource Exhaustion | §6.2 | e1, f1u |
-| `cucp-relay/` | CU-CP relay / F1-U MitM (NEA2/NIA2 enabled) | §6.3 | core, e1, f1c, f1u |
-| `radio-relay/` | Radio relay (plane-segmentation bypass) | §8 | packet before/after |
-
-To extract:
-
-```sh
-unzip pcaps.zip -d pcaps
-```
-
-This creates a `pcaps/` directory with one subfolder per attack. The captures can
-then be opened with Wireshark or `tshark`, e.g.:
-
-```sh
-tshark -r pcaps/resource-exhaustion/e1.pcap      # Bearer Context Setup requests
-tshark -r pcaps/cucp-relay/f1u.pcap              # ciphered F1-U user plane (NEA2)
-```
-
-See the per-attack `README.md` inside each folder for details. The interfaces are:
-`core.pcap` (N3), `f1u.pcap` (F1-U), `f1c.pcap` (F1-C), and `e1.pcap` (E1).
+In keeping with this repository's responsible-disclosure stance, we do **not** ship
+any capture that would reveal *how* the packets are modified. We provide only the
+**minimum** needed to confirm that **PDCP security was enabled** during the
+user-plane relay (§6.3): [`pcaps/cucp-relay/`](pcaps) holds the small E1 and F1-C
+control-plane captures carrying the negotiated PDCP algorithms —
+**NEA2 ciphering and NIA2 integrity protection** — which show only that the
+protection the compromised CU-CP defeats was genuinely active. See
+[`pcaps/README.md`](pcaps/README.md).
 
 ## Findings and attacks
 
