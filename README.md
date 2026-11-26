@@ -25,6 +25,8 @@ specification-conformant messages so that the findings hold for **any
 - **`videos/`** — screen recordings of five attacks running end to end in the
   testbed, each mapped to the paper section that describes it. See
   [`videos/README.md`](videos/README.md).
+- **Packet captures** — the per-interface captures (N3, F1-U, F1-C, E1) recorded
+  while the attacks run are archived on Zenodo (see below), not in this repository.
 
 ## Demonstration videos
 
@@ -36,10 +38,27 @@ mapped to their paper sections:
 | `ue-release-detailed.mp4` | Targeted DoS via UE Context Release | §6.2 |
 | `f1-reset-detailed.mp4` | Cell-wide DoS via F1 Reset | §6.2 |
 | `Res_Ex.mp4` | CU-UP Resource Exhaustion | §6.2 |
-| `relay_demo.mp4` | User-plane relay / F1-U MitM | §6.3 |
-| `u2n-relay-detailed.mp4` | U2N relay (plane-segmentation bypass) | §8 |
+| `cucp-relay.mp4` | CU-CP relay / F1-U MitM | §6.3 |
+| `radio-relay-detailed.mp4` | Radio relay (plane-segmentation bypass) | §8 |
 
 Full descriptions are in [`videos/README.md`](videos/README.md).
+
+## Packet captures (Zenodo)
+
+The per-interface packet captures (N3, F1-U, F1-C, E1) recorded during each attack
+are too large for this repository and are archived on Zenodo:
+
+> **DOI:** [10.5281/zenodo.24563253](https://doi.org/10.5281/zenodo.24563253)
+
+The dataset is organized one folder per attack, mapped to the paper sections:
+
+| Folder | Attack | Paper section |
+|---|---|---|
+| `f1-reset/` | Cell-wide DoS via F1 Reset | §6.2 |
+| `ue-release/` | Targeted DoS via UE Context Release | §6.2 |
+| `resource-exhaustion/` | CU-UP Resource Exhaustion | §6.2 |
+| `cucp-relay/` | CU-CP relay / F1-U MitM (NEA2/NIA2 enabled) | §6.3 |
+| `radio-relay/` | Radio relay (plane-segmentation bypass) | §8 |
 
 ## Findings and attacks
 

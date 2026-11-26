@@ -35,7 +35,7 @@ reliance on implementation vulnerabilities, so that the findings hold for any
 compliant implementation. The CU-CP also terminates **NG** (→AMF); we exclude it
 to keep every finding attributable to E1 and F1-C.
 
-*Deployment precondition.* The user-plane relay additionally requires the
+*Deployment precondition.* The CU-CP relay additionally requires the
 attacker endpoint to be reachable from the F1-U segment. Interface segmentation
 can prevent it even when the tunnel information is manipulable, so a relay
 endpoint must sit inside the F1-U segment.
@@ -128,8 +128,8 @@ per row follow in §1 (F1-C) and §2 (E1); the derived attacks in §3.
 | E1 | Broadcast Bearer Context Modification Required | 8.6.1.3 | — | — | — | — | — | — |  |  |  |
 | E1 | Multicast Bearer Context Modification Required | 8.6.2.3 | — | — | — | — | — | — |  |  |  |
 
-The composite attacks (bidirectional user-plane relay, GTP TEID switching,
-UE-based eavesdropping/injection, U2N relay) are **not procedures** and are
+The composite attacks (bidirectional CU-CP relay, GTP TEID switching,
+UE-based eavesdropping/injection, radio relay) are **not procedures** and are
 therefore **not scored as rows**. They are chains of the `*`-marked procedures
 above; their STRIDE categories follow from those procedures and the attacks are
 described in §3.
@@ -151,16 +151,16 @@ consistent numbering.
 
 **Impl.** column: `†` marks procedures exercised by an attack that was
 implemented and validated in a testbed — the Reset and resource-based DoS, the
-RRC side-channel and context manipulation, the user-plane relay, GTP TEID
-switching, UE-based eavesdropping and injection, and the U2N relay.
+RRC side-channel and context manipulation, the CU-CP relay, GTP TEID
+switching, UE-based eavesdropping and injection, and the radio relay.
 
 **Cfg.** column: `✓` marks procedures whose attack **feasibility depends on the
 network configuration**, rather than following unconditionally from the
-specification. These are the user-plane relay procedures, namely UE Context
+specification. These are the CU-CP relay procedures, namely UE Context
 Setup/Modification, Bearer Context Modification (and its broadcast/multicast
 variants), and IAB UP TNL Address Update, whose relay role requires the
 compromised CU-CP to reach the F1-U endpoints. Correct midhaul segmentation
-removes that reachability. Even then the boundary is broken through the U2N
+removes that reachability. Even then the boundary is broken through the radio
 relay (§3), which needs an attacker-controlled UE instead.
 
 **Res.** column: `✓` marks procedures whose attack **consumes resources at its
@@ -178,8 +178,8 @@ A **finding** is a single (procedure, STRIDE category) cell in the table above,
 of which there are many. An **attack** is a concrete exploit built from one or
 more findings and realized in a testbed. The two counts differ because several
 attacks reuse the same procedure (many ride Bearer Context Modification), some
-attacks chain several procedures (the user-plane relay, GTP TEID switching, the
-U2N relay), and some act at the Uu radio layer and abuse no E1/F1AP procedure at
+attacks chain several procedures (the CU-CP relay, GTP TEID switching, the
+radio relay), and some act at the Uu radio layer and abuse no E1/F1AP procedure at
 all (eavesdropping, traffic injection). The `†` marks in the findings table
 therefore tag the **procedures** these attacks exercise, not the attacks
 themselves.
@@ -187,7 +187,7 @@ themselves.
 Across the two testbeds, **18 attack implementations were validated** (10 over
 F1-C, 8 over E1), which collapse to **14 distinct attacks** once the four
 realized on both interfaces (Reset DoS, Context Release DoS, endpoint
-black-holing, and the user-plane relay) are counted once. One further mechanism
+black-holing, and the CU-CP relay) are counted once. One further mechanism
 (E1 interface exhaustion via Resource Status Reporting) was only analytically
 estimated, **not conclusively validated**, and is excluded.
 
@@ -208,7 +208,7 @@ segmentation-defeating discussion.
 | 5 | Endpoint black-holing | targeted UE | F1-C → UE Context Modification (UL); E1 → Bearer Context Modification (DL) | D |
 | 6 | Security-context misconfiguration | targeted UE | E1 → Bearer Context Modification (keys) | D |
 | 7 | Bearer context suspension | targeted UE | E1 → Bearer Context Modification (status) | D |
-| 8 | User-plane relay (F1-U MitM) | full MitM | F1-C → UE Context Setup/Mod. (UL) + E1 → Bearer Context Modification (DL) | S T R I D E |
+| 8 | CU-CP relay (F1-U MitM) | full MitM | F1-C → UE Context Setup/Mod. (UL) + E1 → Bearer Context Modification (DL) | S T R I D E |
 
 Rows 1, 2, 5, 8 are implemented on both interfaces (2 implementations each), so
 this group is **12 implementations, 8 distinct attacks**.
@@ -217,7 +217,7 @@ this group is **12 implementations, 8 distinct attacks**.
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Extra UE for |
 |---|---|---|---|:-:|---|
-| 9 | U2N relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | attacker-controlled relay UE the victim is steered onto |
+| 9 | Radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | attacker-controlled relay UE the victim is steered onto |
 | 10 | GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | malicious UE whose traffic is billed to the victim |
 | 11 | RRC security-context side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | attacker UE that receives the leaked context |
 | 12 | Eavesdropping | passive intercept | Uu (radio) | I R | attacker UE/receiver |
@@ -426,7 +426,7 @@ corresponding service.
 ## 3. Derived attacks (composite, not scored as procedures)
 
 Having enumerated the per-procedure threats above, we build the composite
-attack. The bidirectional user-plane relay below is a **chain of the procedures
+attack. The bidirectional CU-CP relay below is a **chain of the procedures
 scored above**, not a procedure itself, so STRIDE is not scored on it directly;
 its categories follow from the `*`-marked procedures it combines. The attacker
 deploys the relay to fully intercept the victim's user-plane traffic, and this
@@ -436,11 +436,11 @@ the traffic it carries.
 Two further attacks additionally require an **attacker-controlled UE** and are
 therefore presented in the paper rather than scored here. **GTP TEID switching**
 for charging fraud reuses the tunnel-provisioning procedures to account the
-attacker UE's traffic to a victim, and the **UE-to-Network (U2N) relay**
+attacker UE's traffic to a victim, and the **radio relay (UE-to-Network relay)**
 re-establishes the man-in-the-middle when the midhaul is **segmented** so that
 the compromised CU-CP cannot reach the user-plane transport directly.
 
-**Bidirectional user-plane relay — S, T, R, I, D, E.**
+**Bidirectional CU-CP relay — S, T, R, I, D, E.**
 
 The CU-CP forwards tunnel addresses between the DU and the CU-UP, but each
 direction travels over a different interface: the CU-UP's **uplink** address

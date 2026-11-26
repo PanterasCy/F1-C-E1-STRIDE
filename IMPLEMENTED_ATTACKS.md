@@ -34,9 +34,9 @@ additionally use one attacker-controlled UE.
 
 | Attack | Procedures chained | Effect | STRIDE |
 |---|---|---|:--:|
-| User-plane relay (F1-U MitM) | F1-C UE Context Setup/Modification (8.3.1/8.3.4) + E1 Bearer Context Modification (8.3.2) | full bidirectional MitM | S T R I D E |
+| CU-CP relay (F1-U MitM) | F1-C UE Context Setup/Modification (8.3.1/8.3.4) + E1 Bearer Context Modification (8.3.2) | full bidirectional MitM | S T R I D E |
 | GTP switch-TEID (connection hijack) | F1-C UE Context Modification (8.3.4) + E1 Bearer Context Modification (8.3.2) | connection takeover | S I D |
-| U2N relay (one extra UE) | RRC side-channel (8.4.2) + F1-C DL RRC Message Transfer (8.4.2, RRCReconfiguration) | single-UE user-plane MitM | S T R I D E |
+| Radio relay (one extra UE) | RRC side-channel (8.4.2) + F1-C DL RRC Message Transfer (8.4.2, RRCReconfiguration) | single-UE user-plane MitM | S T R I D E |
 | UE eavesdropping | RRC side-channel (8.4.2) + Uu radio | passive intercept | I, R |
 | Uplink traffic injection | RRC side-channel (8.4.2) + Uu radio | UE impersonation / charging fraud | S, R, D, E |
 | Downlink signalling injection | RRC side-channel (8.4.2) + Uu radio | forced re-registration | S, T, R, D, E |
