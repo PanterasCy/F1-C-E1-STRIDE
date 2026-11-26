@@ -79,10 +79,10 @@ See the per-attack `README.md` inside each folder for details. The interfaces ar
 
 - **92 findings** across the 50 procedures the CU-CP participates in:
   **51 on F1-C** and **41 on E1**.
-- **18 attack implementations** validated in an isolated, open-source 5G testbed,
-  collapsing to **14 distinct attacks** once the four realized on both interfaces
-  (Reset DoS, Context Release DoS, endpoint black-holing, and the user-plane
-  relay) are counted once.
+- **18 attacks** implemented and validated in an isolated, open-source 5G testbed
+  (**10 over F1-C** and **8 over E1**). Attacks realized on both interfaces, such as
+  the F1-C and E1 Context Release, are counted separately, since each abuses a
+  distinct procedure.
 
 ## Specifications
 

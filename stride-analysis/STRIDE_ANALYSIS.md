@@ -184,12 +184,11 @@ all (eavesdropping, traffic injection). The `†` marks in the findings table
 therefore tag the **procedures** these attacks exercise, not the attacks
 themselves.
 
-Across the two testbeds, **18 attack implementations were validated** (10 over
-F1-C, 8 over E1), which collapse to **14 distinct attacks** once the four
-realized on both interfaces (Reset DoS, Context Release DoS, endpoint
-black-holing, and the CU-CP relay) are counted once. One further mechanism
-(E1 interface exhaustion via Resource Status Reporting) was only analytically
-estimated, **not conclusively validated**, and is excluded.
+Across the two testbeds, **18 attacks were implemented and validated** (10 over
+F1-C, 8 over E1). Attacks realized on both interfaces (e.g. the F1-C and E1
+Context Release) are counted separately, since each abuses a distinct procedure.
+One further mechanism (E1 interface exhaustion via Resource Status Reporting) was
+only analytically estimated, **not conclusively validated**, and is excluded.
 
 The 14 split by **attacker model**: **8 need only the compromised CU-CP**, while
 **6 additionally require an attacker-controlled UE** (or radio equipment). This
@@ -197,7 +196,7 @@ matters because the paper's core threat model is the compromised CU-CP alone —
 the second group is a stronger attacker and belongs to the real-world /
 segmentation-defeating discussion.
 
-### Group A — the compromised CU-CP alone (no extra UE): 8 distinct, 12 implementations
+### Group A — the compromised CU-CP alone (no extra UE): 12 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE |
 |---|---|---|---|:-:|
@@ -210,10 +209,10 @@ segmentation-defeating discussion.
 | 7 | Bearer context suspension | targeted UE | E1 → Bearer Context Modification (status) | D |
 | 8 | CU-CP relay (F1-U MitM) | full MitM | F1-C → UE Context Setup/Mod. (UL) + E1 → Bearer Context Modification (DL) | S T R I D E |
 
-Rows 1, 2, 5, 8 are implemented on both interfaces (2 implementations each), so
-this group is **12 implementations, 8 distinct attacks**.
+Rows 1, 2, 5, 8 are implemented on both interfaces and counted separately (2 each),
+so this group is **12 attacks**.
 
-### Group B — additionally require an attacker-controlled UE: 6 distinct, 6 implementations
+### Group B — additionally require an attacker-controlled UE: 6 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Extra UE for |
 |---|---|---|---|:-:|---|
@@ -224,8 +223,8 @@ this group is **12 implementations, 8 distinct attacks**.
 | 13 | Uplink traffic injection | UE impersonation | Uu (overshadowing) | S R D E | attacker radio |
 | 14 | Downlink signaling injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | attacker radio |
 
-All six are single-interface, so this group is **6 implementations, 6 distinct
-attacks**. Together: 12 + 6 = **18 implementations**, 8 + 6 = **14 distinct**.
+All six are single-interface, so this group is **6 attacks**. Together:
+12 + 6 = **18 attacks**.
 
 ---
 

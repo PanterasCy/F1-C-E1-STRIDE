@@ -43,8 +43,7 @@ additionally use one attacker-controlled UE.
 
 ## Summary
 
-Across both groups, **18 implementations** were validated (10 over F1-C, 8 over
-E1), collapsing to **14 distinct attacks** once the four realized on both
-interfaces (Reset, Context Release, endpoint black-holing, and the user-plane
-relay) are counted once. The E1 resource-reporting flood was only estimated and is
-excluded from that count.
+Across both groups, **18 attacks** were implemented and validated (10 over F1-C,
+8 over E1). Attacks realized on both interfaces (e.g. the F1-C and E1 Context
+Release) are counted separately, since each abuses a distinct procedure. The E1
+resource-reporting flood was only estimated and is excluded from that count.
