@@ -1,44 +1,21 @@
 # STRIDE Analysis of a Compromised CU-CP (F1-C & E1)
 
-A specification-level STRIDE analysis of what an attacker who **controls the
-CU-CP** can do across the two RAN interfaces the CU-CP terminates toward the DU
-and the CU-UP. The attacker is a **compromised-but-authorised CU-CP** that
-abuses legitimate, specification-conformant procedures (no malformed messages,
-no broken crypto).
+This is the **complete STRIDE analysis**, including the **rationale behind every
+finding**, of what an attacker who **controls the CU-CP** can do across the two RAN
+interfaces it terminates toward the DU (**F1-C**) and the CU-UP (**E1**), using only
+legitimate, specification-conformant procedures so that the findings hold for any
+3GPP-compliant implementation.
 
-STRIDE is scored **per procedure** in the tables below. Composite attacks that
-chain several procedures — and may need both interfaces or an auxiliary rogue
-UE — are **not procedures** and are therefore not scored as rows; they are
-described as derived chains in **§3**.
+STRIDE is scored **per procedure** in the tables below. Composite attacks that chain
+several procedures — and may need both interfaces or an attacker-controlled radio relay (a rogue UE or an Alter-style relay) — are
+**not procedures** and are therefore not scored as rows; they are described as
+derived chains in **§3**.
+
+For the **attacker/threat model**, we adhere to the paper.
 
 > Scope & ethics: this is a defensive consequence analysis. It characterises
 > what legitimate procedures permit; it is not a construction or deployment
 > guide. Any validation must be in an isolated, authorised testbed.
-
-## Attacker model
-
-In control of the CU-CP, the attacker holds the position of a legitimate,
-authenticated endpoint of **E1** (→CU-UP) and **F1-C** (→DU). Having compromised
-its host, it may also run arbitrary code on the CU-CP alongside the network
-function. Since transport security terminates at this endpoint, it observes all
-E1 and F1-C signalling in plaintext. It can initiate and answer any E1AP and
-F1AP procedure the CU-CP participates in, in any order and at any rate, and
-choose any valid value for their information elements. It can keep state across
-procedures and across both interfaces, and thus combine procedures on E1 and
-F1-C within a single attack. Because the CU-CP establishes the security context
-of the served UEs, it also holds the key material provisioned for user-plane
-protection.
-
-We restrict the attacker to **specification-conformant behaviour**: only
-syntactically and semantically valid messages, with no malformed input and no
-reliance on implementation vulnerabilities, so that the findings hold for any
-compliant implementation. The CU-CP also terminates **NG** (→AMF); we exclude it
-to keep every finding attributable to E1 and F1-C.
-
-*Deployment precondition.* The CU-CP relay additionally requires the
-attacker endpoint to be reachable from the F1-U segment. Interface segmentation
-can prevent it even when the tunnel information is manipulable, so a relay
-endpoint must sit inside the F1-U segment.
 
 ## STRIDE legend
 
@@ -161,7 +138,8 @@ Setup/Modification, Bearer Context Modification (and its broadcast/multicast
 variants), and IAB UP TNL Address Update, whose relay role requires the
 compromised CU-CP to reach the F1-U endpoints. Correct midhaul segmentation
 removes that reachability. Even then the boundary is broken through the radio
-relay (§3), which needs an attacker-controlled UE instead.
+relay (§3), which needs an attacker-controlled radio relay (a rogue UE or an
+Alter-style relay) instead.
 
 **Res.** column: `✓` marks procedures whose attack **consumes resources at its
 target, so its impact is implementation-specific**. These are the resource-based
@@ -190,13 +168,12 @@ Context Release) are counted separately, since each abuses a distinct procedure.
 One further mechanism (E1 interface exhaustion via Resource Status Reporting) was
 only analytically estimated, **not conclusively validated**, and is excluded.
 
-The 14 split by **attacker model**: **8 need only the compromised CU-CP**, while
-**6 additionally require an attacker-controlled UE** (or radio equipment). This
-matters because the paper's core threat model is the compromised CU-CP alone —
-the second group is a stronger attacker and belongs to the real-world /
-segmentation-defeating discussion.
+The 18 split by attacker capability: **12 need only the compromised CU-CP**, while
+**6 additionally require an attacker-controlled radio relay** (a rogue UE or an
+Alter-style relay). The second group is a stronger attacker; see the paper for the
+threat model.
 
-### Group A — the compromised CU-CP alone (no extra UE): 12 attacks
+### Group A — the compromised CU-CP alone (no radio relay needed): 12 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE |
 |---|---|---|---|:-:|
@@ -212,16 +189,16 @@ segmentation-defeating discussion.
 Rows 1, 2, 5, 8 are implemented on both interfaces and counted separately (2 each),
 so this group is **12 attacks**.
 
-### Group B — additionally require an attacker-controlled UE: 6 attacks
+### Group B — additionally require an attacker-controlled radio relay (a rogue UE or an Alter-style relay): 6 attacks
 
-| # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Extra UE for |
+| # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Radio relay used as |
 |---|---|---|---|:-:|---|
-| 9 | Radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | attacker-controlled relay UE the victim is steered onto |
-| 10 | GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | malicious UE whose traffic is billed to the victim |
-| 11 | RRC security-context side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | attacker UE that receives the leaked context |
-| 12 | Eavesdropping | passive intercept | Uu (radio) | I R | attacker UE/receiver |
-| 13 | Uplink traffic injection | UE impersonation | Uu (overshadowing) | S R D E | attacker radio |
-| 14 | Downlink signaling injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | attacker radio |
+| 9 | Radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | the relay the victim is steered onto |
+| 10 | GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | a rogue UE whose traffic is billed to the victim |
+| 11 | RRC security-context side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | the endpoint that receives the leaked context |
+| 12 | Eavesdropping | passive intercept | Uu (radio) | I R | a passive radio receiver |
+| 13 | Uplink traffic injection | UE impersonation | Uu (overshadowing) | S R D E | an overshadowing radio |
+| 14 | Downlink signaling injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | a rogue base station |
 
 All six are single-interface, so this group is **6 attacks**. Together:
 12 + 6 = **18 attacks**.
@@ -429,13 +406,14 @@ attack. The bidirectional CU-CP relay below is a **chain of the procedures
 scored above**, not a procedure itself, so STRIDE is not scored on it directly;
 its categories follow from the `*`-marked procedures it combines. The attacker
 deploys the relay to fully intercept the victim's user-plane traffic, and this
-needs **no attacker-controlled UE**, as the relay already observes and rewrites
-the traffic it carries.
+needs **no attacker-controlled radio relay**, as the CU-CP relay already observes
+and rewrites the traffic it carries.
 
-Two further attacks additionally require an **attacker-controlled UE** and are
-therefore presented in the paper rather than scored here. **GTP TEID switching**
-for charging fraud reuses the tunnel-provisioning procedures to account the
-attacker UE's traffic to a victim, and the **radio relay (UE-to-Network relay)**
+Two further attacks additionally require an **attacker-controlled radio relay** (a
+rogue UE or an Alter-style relay) and are therefore presented in the paper rather
+than scored here. **GTP TEID switching** for charging fraud reuses the
+tunnel-provisioning procedures to account the attacker's traffic to a victim, and
+the **radio relay (UE-to-Network relay)**
 re-establishes the man-in-the-middle when the midhaul is **segmented** so that
 the compromised CU-CP cannot reach the user-plane transport directly.
 
@@ -489,8 +467,8 @@ valid integrity tags.
 
 A compromised CU-CP also terminates **NG (NGAP)** toward the AMF, which is not
 analysed here and is the largest remaining surface (core signalling, NAS relay,
-mobility). Attack chains that additionally involve an attacker-controlled UE are
-presented in the paper.
+mobility). Attack chains that additionally involve an attacker-controlled radio
+relay (a rogue UE or an Alter-style relay) are presented in the paper.
 
 ---
 

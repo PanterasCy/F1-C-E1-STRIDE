@@ -6,11 +6,9 @@ compromised **CU-CP** issues only specification-conformant E1AP/F1AP procedures,
 and the recording shows the resulting effect on the victim and on the
 user/operator traces.
 
-The STRIDE rationale behind each attack is in
-[`../stride-analysis/STRIDE_ANALYSIS.md`](../stride-analysis/STRIDE_ANALYSIS.md),
-and the per-attack summary is in
-[`../IMPLEMENTED_ATTACKS.md`](../IMPLEMENTED_ATTACKS.md). As with the rest of this
-artifact, the exploit code itself is **withheld** (see the
+The STRIDE rationale and the per-attack summary are in
+[`../stride-analysis/STRIDE_ANALYSIS.md`](../stride-analysis/STRIDE_ANALYSIS.md).
+As with the rest of this artifact, the exploit code itself is **withheld** (see the
 [top-level README](../README.md)); these videos document the attacks' effects,
 not a ready-to-run toolkit.
 
@@ -56,8 +54,8 @@ reads `gsma.com`. A full bidirectional man-in-the-middle on live web browsing �
 the paper's most severe finding.
 
 ### `radio-relay-detailed.mp4` — Radio relay / plane-segmentation bypass (§8)
-Using the RRC side-channel plus one extra attacker-controlled UE, the CU-CP
-establishes a radio relay (UE-to-Network relay) that carries a victim's user-plane traffic,
+Using the RRC side-channel plus an attacker-controlled radio relay (a rogue UE or
+an Alter-style relay), the CU-CP establishes a relay that carries a victim's user-plane traffic,
 demonstrating that the control/user-plane boundary can be circumvented even where
 plane segmentation is assumed. The clip shows a victim ICMP packet being rewritten
 in transit (destination `8.8.8.8` → `1.1.1.1`).

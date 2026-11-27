@@ -1,31 +1,17 @@
 # Breaking the 5G Control–User Plane Boundary — Analysis Artifact
 
-This repository is the companion artifact for the paper on a compromised 5G
-Central Unit–Control Plane (CU-CP). It contains the detailed security analysis
-behind the paper and a description of every attack we implement and validate.
+This repository is the companion artifact for the paper: CU on the Other Side: Breaking the 5G Control–User Plane
+Boundary
 
-A compromised CU-CP terminates only the control-plane interfaces **E1** (toward
-the CU-UP) and **F1-C** (toward the DU), and carries no user-plane traffic
-itself. Yet through those interfaces it governs where the user-plane tunnels
-terminate and which keys protect them. We apply **STRIDE** to every E1AP and F1AP
-procedure in which the CU-CP participates, restricting the attacker to
-specification-conformant messages so that the findings hold for **any
-3GPP-compliant implementation**, not a specific product or bug.
 
 ## Contents
 
 - **`stride-analysis/STRIDE_ANALYSIS.md`** — the full per-procedure STRIDE
-  analysis of E1 (E1AP) and F1-C (F1AP), with the rationale for every mark and
-  the derived (composite) attacks.
-- **`IMPLEMENTED_ATTACKS.md`** — the implemented and validated attacks, split into
-  those mounted directly from a single procedure and those that chain several
-  procedures, each with the abused E1AP/F1AP procedure and the observed effect.
+  analysis of E1 (E1AP) and F1-C (F1AP), with the rationale for every mark, the
+  derived (composite) attacks, and the list of implemented and validated attacks.
 - **`videos/`** — screen recordings of five attacks running end to end in the
   testbed, each mapped to the paper section that describes it. See
   [`videos/README.md`](videos/README.md).
-- **`pcaps/`** — control-plane captures confirming the user-plane relay ran with
-  NEA2 ciphering and NIA2 integrity protection enabled. See
-  [`pcaps/README.md`](pcaps/README.md).
 
 ## Demonstration videos
 
@@ -41,17 +27,6 @@ mapped to their paper sections:
 | `radio-relay-detailed.mp4` | Radio relay (plane-segmentation bypass) | §8 |
 
 Full descriptions are in [`videos/README.md`](videos/README.md).
-
-## Packet captures
-
-In keeping with this repository's responsible-disclosure stance, we do **not** ship
-any capture that would reveal *how* the packets are modified. We provide only the
-**minimum** needed to confirm that **PDCP security was enabled** during the
-user-plane relay (§6.3): [`pcaps/cucp-relay/`](pcaps) holds the small E1 and F1-C
-control-plane captures carrying the negotiated PDCP algorithms —
-**NEA2 ciphering and NIA2 integrity protection** — which show only that the
-protection the compromised CU-CP defeats was genuinely active. See
-[`pcaps/README.md`](pcaps/README.md).
 
 ## Findings and attacks
 
