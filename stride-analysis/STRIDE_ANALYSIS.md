@@ -328,31 +328,34 @@ threat model.
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE |
 |---|---|---|---|:-:|
-| 1 | Reset DoS | cell-wide | F1-C → Reset; E1 → Reset | D |
-| 2 | Context Release DoS | targeted UE | F1-C → UE Context Release; E1 → Bearer Context Release | D |
-| 3 | E1 Setup blocking | cell-wide | E1 → gNB-CU-UP / gNB-CU-CP E1 Setup | D |
-| 4 | CU-UP resource exhaustion | component crash | E1 → Bearer Context Setup (flood) | D |
-| 5 | Endpoint black-holing | targeted UE | F1-C → UE Context Modification (UL); E1 → Bearer Context Modification (DL) | D |
-| 6 | Security-context misconfiguration | targeted UE | E1 → Bearer Context Modification (keys) | D |
-| 7 | Bearer context suspension | targeted UE | E1 → Bearer Context Modification (status) | D |
-| 8 | CU-CP relay (F1-U MitM) | full MitM | F1-C → UE Context Setup/Mod. (UL) + E1 → Bearer Context Modification (DL) | S T R I D E |
+| 1 | Cell-wide DoS via F1 Reset | cell-wide | F1-C → Reset | D |
+| 2 | Cell-wide DoS via E1 Reset | cell-wide | E1 → Reset | D |
+| 3 | Targeted DoS via UE Context Release | targeted UE | F1-C → UE Context Release | D |
+| 4 | Targeted DoS via Bearer Context Release | targeted UE | E1 → Bearer Context Release | D |
+| 5 | Cell-wide DoS via E1 Setup blocking | cell-wide | E1 → gNB-CU-UP / gNB-CU-CP E1 Setup | D |
+| 6 | CU-UP crash via resource exhaustion | component crash | E1 → Bearer Context Setup (flood) | D |
+| 7 | Targeted DoS via uplink black-holing | targeted UE | F1-C → UE Context Modification (UL) | D |
+| 8 | Targeted DoS via downlink black-holing | targeted UE | E1 → Bearer Context Modification (DL) | D |
+| 9 | Targeted DoS via security misconfiguration | targeted UE | E1 → Bearer Context Modification (keys) | D |
+| 10 | Targeted DoS via bearer suspension | targeted UE | E1 → Bearer Context Modification (status) | D |
+| 11 | Uplink user-plane MitM via F1-C relay | uplink MitM | F1-C → UE Context Setup/Mod. | S T R I D E |
+| 12 | Downlink user-plane MitM via E1 relay | downlink MitM | E1 → Bearer Context Modification | S T R I D E |
 
-Rows 1, 2, 5, 8 are implemented on both interfaces and counted separately (2 each),
-so this group is **12 attacks**.
+Attacks 11 and 12 are the uplink (F1-C) and downlink (E1) halves that combine into
+the full bidirectional CU-CP relay.
 
 ### Group B — additionally require an attacker-controlled radio relay (a rogue UE or an Alter-style relay): 6 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Radio relay used as |
 |---|---|---|---|:-:|---|
-| 9 | Radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | the relay the victim is steered onto |
-| 10 | GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | a rogue UE whose traffic is billed to the victim |
-| 11 | RRC security-context side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | the endpoint that receives the leaked context |
-| 12 | Eavesdropping | passive intercept | Uu (radio) | I R | a passive radio receiver |
-| 13 | Uplink traffic injection | UE impersonation | Uu (overshadowing) | S R D E | an overshadowing radio |
-| 14 | Downlink signaling injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | a rogue base station |
+| 13 | Full user-plane MitM via radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | the relay the victim is steered onto |
+| 14 | Charging fraud via GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | a rogue UE whose traffic is billed to the victim |
+| 15 | Information disclosure via RRC side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | the endpoint that receives the leaked context |
+| 16 | Eavesdropping via attacker UE | passive intercept | Uu (radio) | I R | a passive radio receiver |
+| 17 | UE impersonation via uplink injection | UE impersonation | Uu (overshadowing) | S R D E | an overshadowing radio |
+| 18 | Forced re-registration via downlink injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | a rogue base station |
 
-All six are single-interface, so this group is **6 attacks**. Together:
-12 + 6 = **18 attacks**.
+Group A (12) + Group B (6) = **18 attacks**.
 
 ### How each attack is deployed
 
