@@ -95,7 +95,7 @@ per row follow in the per-procedure findings (F1-C and E1 below).
 | E1 | Bearer Context Release | 8.3.4 | — | — | — | — | ✓ | — |
 | E1 | Trace Start | 8.4.1 | — | — | — | ✓ | ✓ | — |
 | E1 | IAB UP TNL Address Update * | 8.5.1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| E1 | IAB PSK Notification ‡ | 8.5.2 | — | — | — | — | ✓ | — |
+| E1 | IAB PSK Notification * | 8.5.2 | — | — | — | — | ✓ | — |
 | E1 | Broadcast Bearer Context Setup | 8.6.1.1 | — | — | — | — | ✓ | — |
 | E1 | Broadcast Bearer Context Modification * | 8.6.1.2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | E1 | Broadcast Bearer Context Release | 8.6.1.4 | — | — | — | — | ✓ | — |
@@ -105,26 +105,13 @@ per row follow in the per-procedure findings (F1-C and E1 below).
 | E1 | Broadcast Bearer Context Modification Required | 8.6.1.3 | — | — | — | — | — | — |
 | E1 | Multicast Bearer Context Modification Required | 8.6.2.3 | — | — | — | — | — | — |
 
-The composite attacks (bidirectional CU-CP relay, GTP TEID switching,
-UE-based eavesdropping/injection, radio relay) are **not procedures** and are
-therefore **not scored as rows**. They are chains of the `*`-marked procedures
-above; their STRIDE categories follow from those procedures and the attacks are
-described in the *Attacks* section.
+`*` marks a procedure that **enables a composite attack**. The composite attacks
+(CU-CP relay, GTP TEID switching, eavesdropping/injection, radio relay) are not
+procedures and so are not scored as rows; they chain the `*`-marked procedures and
+are described in the *Attacks* section.
 
-\* The procedure forwards or provisions a user-plane tunnel endpoint or key;
-abusing one redirects or exposes a single direction of the user plane (uplink
-via F1-C, downlink via E1). Chaining them yields the composite CU-CP relay (see *Attacks*), which
-can decrypt, modify, inject, and drop traffic in both directions.
-‡ Supplying a PSK the attacker knows lets the IAB relay complete IPsec, so the
-conditional T/R/I of IAB PSK Notification are counted with IAB UP TNL Address Update.
-
-**Clause** column: the defining 3GPP clause for each procedure — F1-C
-procedures are in TS 38.473 (F1AP) and E1 procedures in TS 37.483 (E1AP),
-clause numbering as of **Rel-19**. A slash lists the two clauses of a paired
-procedure (e.g. the gNB-CU and gNB-DU variants of Configuration Update). Some
-procedures exist only from a later release than others (for example F1 Removal
-is Rel-19, not Rel-18), so the table follows the latest release for a single
-consistent numbering.
+**Clause**: the defining 3GPP clause (F1-C in TS 38.473 / F1AP, E1 in TS 37.483 /
+E1AP), numbered as of Rel-19.
 
 ---
 
@@ -488,13 +475,6 @@ without generating RAN logs.
   variants return the uplink address, whose relay role is realised through F1-C.
 - **IAB and MBS** procedures are in scope on E1.
 - **Notation.** `✓` = applies, `—` = not applicable.
-
-## Coverage gap
-
-A compromised CU-CP also terminates **NG (NGAP)** toward the AMF, which is not
-analysed here and is the largest remaining surface (core signalling, NAS relay,
-mobility). Attack chains that additionally involve an attacker-controlled radio
-relay (a rogue UE or an Alter-style relay) are presented in the paper.
 
 ---
 

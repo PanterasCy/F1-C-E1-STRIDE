@@ -1,16 +1,6 @@
 # Demonstration Videos
 
-Screen recordings of the attacks implemented and validated in our isolated 5G
-testbed. Each clip is an unedited capture of the attack running end to end: the
-compromised **CU-CP** issues only specification-conformant E1AP/F1AP procedures,
-and the recording shows the resulting effect on the victim and on the
-user/operator traces.
-
-The STRIDE rationale and the per-attack summary are in
-[`../stride-analysis/STRIDE_ANALYSIS.md`](../stride-analysis/STRIDE_ANALYSIS.md).
-As with the rest of this artifact, the exploit code itself is **withheld** (see the
-[top-level README](../README.md)); these videos document the attacks' effects,
-not a ready-to-run toolkit.
+This directory contains screen recordings of the attacks presented in the paper.
 
 ## Index
 

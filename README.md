@@ -44,10 +44,8 @@ F1-C procedures follow **TS 38.473** (F1AP) and E1 procedures **TS 37.483**
 
 ## Responsible disclosure
 
-To avoid shipping a ready-to-run offensive toolkit, the **exploit and testbed
-source code is not included** in this repository. The documents here describe the
-attacks at the level of the abused standardized procedures and their message
-flows, which is enough to understand them, reproduce the analysis, and build
-defenses, without releasing weaponized code. All experiments were conducted in an
-isolated laboratory testbed, disconnected from any production, commercial, or
-third-party network.
+**No code or packet captures are published**, so as not to provide a blueprint for
+the attacks. The documents describe them only at the level of the abused
+standardized procedures and their message flows — enough to understand them and
+build defenses. All experiments were conducted in an isolated laboratory testbed,
+disconnected from any production, commercial, or third-party network.
