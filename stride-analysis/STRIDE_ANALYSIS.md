@@ -313,18 +313,18 @@ attacks chain several procedures (the CU-CP relay, GTP TEID switching, the
 radio relay), and some act at the Uu radio layer and abuse no E1/F1AP procedure at
 all (eavesdropping, traffic injection).
 
-Across the two testbeds, **18 attacks were implemented and validated** (10 over
-F1-C, 8 over E1). Attacks realized on both interfaces (e.g. the F1-C and E1
-Context Release) are counted separately, since each abuses a distinct procedure.
-One further mechanism (E1 interface exhaustion via Resource Status Reporting) was
-only analytically estimated, **not conclusively validated**, and is excluded.
+Across the two testbeds, **17 attacks were implemented and validated**. Attacks
+realized on both interfaces (e.g. the F1-C and E1 Context Release) are counted
+separately, since each abuses a distinct procedure. One further mechanism (E1
+interface exhaustion via Resource Status Reporting) was only analytically
+estimated, **not conclusively validated**, and is excluded.
 
-The 18 split by attacker capability: **12 need only the compromised CU-CP**, while
+The 17 split by attacker capability: **11 need only the compromised CU-CP**, while
 **6 additionally require an attacker-controlled radio relay** (a rogue UE or an
 Alter-style relay). The second group is a stronger attacker; see the paper for the
 threat model.
 
-### Group A — the compromised CU-CP alone (no radio relay needed): 12 attacks
+### Group A — the compromised CU-CP alone (no radio relay needed): 11 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE |
 |---|---|---|---|:-:|
@@ -338,24 +338,23 @@ threat model.
 | 8 | Targeted DoS via downlink black-holing | targeted UE | E1 → Bearer Context Modification (DL) | D |
 | 9 | Targeted DoS via security misconfiguration | targeted UE | E1 → Bearer Context Modification (keys) | D |
 | 10 | Targeted DoS via bearer suspension | targeted UE | E1 → Bearer Context Modification (status) | D |
-| 11 | Uplink user-plane MitM via F1-C relay | uplink MitM | F1-C → UE Context Setup/Mod. | S T R I D E |
-| 12 | Downlink user-plane MitM via E1 relay | downlink MitM | E1 → Bearer Context Modification | S T R I D E |
+| 11 | Full user-plane MitM via CU-CP relay | full MitM | F1-C → UE Context Setup/Mod. (UL) + E1 → Bearer Context Modification (DL) | S T R I D E |
 
-Attacks 11 and 12 are the uplink (F1-C) and downlink (E1) halves that combine into
-the full bidirectional CU-CP relay.
+The CU-CP relay combines an uplink (F1-C) and a downlink (E1) half into a full
+bidirectional man-in-the-middle.
 
 ### Group B — additionally require an attacker-controlled radio relay (a rogue UE or an Alter-style relay): 6 attacks
 
 | # | Attack | Scope / effect | Interface → procedure abused | STRIDE | Radio relay used as |
 |---|---|---|---|:-:|---|
-| 13 | Full user-plane MitM via radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | the relay the victim is steered onto |
-| 14 | Charging fraud via GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | a rogue UE whose traffic is billed to the victim |
-| 15 | Information disclosure via RRC side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | the endpoint that receives the leaked context |
-| 16 | Eavesdropping via attacker UE | passive intercept | Uu (radio) | I R | a passive radio receiver |
-| 17 | UE impersonation via uplink injection | UE impersonation | Uu (overshadowing) | S R D E | an overshadowing radio |
-| 18 | Forced re-registration via downlink injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | a rogue base station |
+| 12 | Full user-plane MitM via radio relay | full MitM | F1-C → DL RRC Message Transfer (RRCReconfiguration) | S T R I D E | the relay the victim is steered onto |
+| 13 | Charging fraud via GTP TEID switching | charging fraud | F1-C → UE Context Modification + E1 → Bearer Context Modification | S I D | a rogue UE whose traffic is billed to the victim |
+| 14 | Information disclosure via RRC side-channel | context exfiltration | F1-C → DL RRC Message Transfer (RRCSetup) | I R | the endpoint that receives the leaked context |
+| 15 | Eavesdropping via attacker UE | passive intercept | Uu (radio) | I R | a passive radio receiver |
+| 16 | UE impersonation via uplink injection | UE impersonation | Uu (overshadowing) | S R D E | an overshadowing radio |
+| 17 | Forced re-registration via downlink injection | forced re-registration | Uu (forged RRCRelease) | S T R D E | a rogue base station |
 
-Group A (12) + Group B (6) = **18 attacks**.
+Group A (11) + Group B (6) = **17 attacks**.
 
 ### How each attack is deployed
 

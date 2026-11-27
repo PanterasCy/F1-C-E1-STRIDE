@@ -32,10 +32,10 @@ Full descriptions are in [`videos/README.md`](videos/README.md).
 
 - **92 findings** across the 50 procedures the CU-CP participates in:
   **51 on F1-C** and **41 on E1**.
-- **18 attacks** implemented and validated in an isolated, open-source 5G testbed
-  (**10 over F1-C** and **8 over E1**). Attacks realized on both interfaces, such as
-  the F1-C and E1 Context Release, are counted separately, since each abuses a
-  distinct procedure.
+- **17 attacks** implemented and validated in an isolated, open-source 5G testbed
+  (**11 needing only the compromised CU-CP**, **6 additionally a radio relay**).
+  Attacks realized on both interfaces, such as the F1-C and E1 Context Release, are
+  counted separately, since each abuses a distinct procedure.
 
 ## Specifications
 
