@@ -46,12 +46,12 @@ so instead of the real site it is redirected to our malicious server, which serv
 `3gpp.org` content while the address bar still reads `gsma.com`.
 
 ### `radio-relay-detailed.mp4` — Radio relay / plane-segmentation bypass (§8)
-The video again shows the two UEs from the first attacks operating normally, sending
-ICMP traffic. At 3:41 the CU-CP reconfigures the victim (UE0) to route its traffic
-through the attacker UE (UE1), whose throughput immediately jumps as it begins carrying
-the victim's traffic. At the same time the CU-CP delivers the victim's keys to the
-attacker UE, and the victim's ICMP traffic is seen redirected from `8.8.8.8` to
-`1.1.1.1` as the attacker UE decrypts and rewrites it.
+The video shows the two srsUEs' traffic captured over N3, with their ICMP traffic
+operating normally until ~2:50, where the security context of all connected UEs is 
+leaked to the attacker UE. However the attacker only targets UE0 and as the log in the 
+bottom right shows, the victim's traffic is rerouted via the relay and subsequently
+manipulated, by for example redirected the victim's ICMP traffic from `8.8.8.8` to 
+`1.1.1.1`.
 
 ## Testbed note
 
