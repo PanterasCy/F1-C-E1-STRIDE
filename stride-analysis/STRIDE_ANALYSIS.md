@@ -11,12 +11,6 @@ several procedures — and may need both interfaces or an attacker-controlled ra
 **not procedures** and are therefore not scored as rows; they are described as
 derived chains in the *Attacks* section.
 
-For the **attacker/threat model**, we adhere to the paper.
-
-> Scope & ethics: this is a defensive consequence analysis. It characterises
-> what legitimate procedures permit; it is not a construction or deployment
-> guide. Any validation must be in an isolated, authorised testbed.
-
 ## STRIDE legend
 
 `✓` applies · `—` not applicable.
