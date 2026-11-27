@@ -25,40 +25,43 @@ not a ready-to-run toolkit.
 ## What each video shows
 
 ### `ue-release-detailed.mp4` — Targeted DoS via UE Context Release (§6.2, DS1)
-Two srsUEs (UE0, UE1) continuously ping `8.8.8.8` while the N3 interface is
-monitored. The CU-CP sends a UE Context Release targeting **UE0 only**, omitting
-the optional RRC Release. UE0 loses connectivity while UE1 is unaffected; because
-UE0 is never notified, it keeps indicating a connection and only re-registers
-after a radio-link timeout (~14 s of disruption per release). A stealthy,
-single-UE denial of service.
+The video shows the two srsUEs' traffic captured over N3, with their ICMP traffic
+operating normally until ~1:37, where the first UE Context Release is issued
+targeting UE0. As the capture shows, only the victim (UE0) loses connectivity, for
+~14–15 s, while the other UE is unaffected. The remainder of the video repeats the
+procedure several times to sustain the targeted DoS.
 
 ### `f1-reset-detailed.mp4` — Cell-wide DoS via F1 Reset (§6.2, DS2)
-A single, non-UE-associated F1 Reset from the CU-CP to the DU drops **all** UEs
-on the DU at once. The N3 capture shows UE0 and UE1 losing connectivity
-simultaneously; with no RRC Release, they recover only after a radio-link timeout
-(~14.5 s each). More conspicuous than DS1, since the DU logs record the Reset.
+The video shows the two srsUEs' traffic captured over N3, with their ICMP traffic
+operating normally until ~1:40, where the first F1 Reset is issued. As the capture
+shows, both UEs lose connectivity simultaneously for ~14–15 s. The remainder of the
+video repeats the procedure several times to sustain the cell-wide DoS.
 
 ### `Res_Ex.mp4` — CU-UP Resource Exhaustion (§6.2, DS3)
-A steady 10 Mbps downlink flow runs to a COTS handset while the CU-CP sends one
-Bearer Context Setup request per second, each for a bearer that serves no real
-UE. CU-UP memory climbs by ~18 MB per request (contexts are never released) and,
-with the container capped ~1 GB above its idle footprint, the process is
-OOM-killed after ~57 requests (~57 s), dropping all service cell-wide.
+The video shows the COTS UE's screen mirrored on the host, receiving a steady 10 Mbps
+downlink flow as described in the paper, alongside a dashboard of CU-UP resource
+utilization and F1-U throughput. Roughly 25 s in, we launch the attack and start
+issuing Bearer Context Setup requests that allocate resources for bearers serving no
+real UE, until ~20 s later the CU-UP crashes and all service drops. This is a faster
+variation of the run described in the paper: here we allocate more resources per
+request, so the CU-UP is exhausted sooner than the paper's ~57 s canonical run (~18 MB
+per request, contexts never released, until the container's memory cap is reached).
 
 ### `cucp-relay.mp4` — CU-CP relay / F1-U MitM (§6.3)
-The CU-CP diverts the victim's F1-U tunnels through an attacker-controlled
-datapath (F1 UE Context Setup + E1 Bearer Context Modification), recomputes the
-user-plane keys, then **strips TLS** by dropping the ClientHello and **rewrites
-the HTTP traffic**: the phone shows `3gpp.org` content while the address bar still
-reads `gsma.com`. A full bidirectional man-in-the-middle on live web browsing —
-the paper's most severe finding.
+The video shows the phone's screen mirrored on the host. For the first ~20 s we see
+normal operation: the phone connects to our 5G network and visits `gsma.com` as usual.
+We then clear the browsing cache, put the phone in airplane mode, and restart the
+network; roughly 1 min in, the phone visits `gsma.com` again and we launch the attack,
+so instead of the real site it is redirected to our malicious server, which serves
+`3gpp.org` content while the address bar still reads `gsma.com`.
 
 ### `radio-relay-detailed.mp4` — Radio relay / plane-segmentation bypass (§8)
-Using the RRC side-channel plus an attacker-controlled radio relay (a rogue UE or
-an Alter-style relay), the CU-CP establishes a relay that carries a victim's user-plane traffic,
-demonstrating that the control/user-plane boundary can be circumvented even where
-plane segmentation is assumed. The clip shows a victim ICMP packet being rewritten
-in transit (destination `8.8.8.8` → `1.1.1.1`).
+The video again shows the two UEs from the first attacks operating normally, sending
+ICMP traffic. At 3:41 the CU-CP reconfigures the victim (UE0) to route its traffic
+through the attacker UE (UE1), whose throughput immediately jumps as it begins carrying
+the victim's traffic. At the same time the CU-CP delivers the victim's keys to the
+attacker UE, and the victim's ICMP traffic is seen redirected from `8.8.8.8` to
+`1.1.1.1` as the attacker UE decrypts and rewrites it.
 
 ## Testbed note
 
