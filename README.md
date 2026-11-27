@@ -1,7 +1,7 @@
-# Breaking the 5G Control–User Plane Boundary — Analysis Artifact
+# CU on the Other Side: Breaking the 5G Control–User Plane Boundary
 
-This repository is the companion artifact for the paper: CU on the Other Side: Breaking the 5G Control–User Plane
-Boundary
+This repository is the companion artifact for the paper *CU on the Other Side:
+Breaking the 5G Control–User Plane Boundary*.
 
 
 ## Contents
