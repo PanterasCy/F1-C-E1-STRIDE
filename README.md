@@ -17,8 +17,6 @@ specification-conformant messages so that the findings hold for **any
 - **`stride-analysis/STRIDE_ANALYSIS.md`** — the full per-procedure STRIDE
   analysis of E1 (E1AP) and F1-C (F1AP), with the rationale for every mark and
   the derived (composite) attacks.
-- **`stride-analysis/stride_stats.py`** — script that reproduces the finding
-  counts from the analysis.
 - **`IMPLEMENTED_ATTACKS.md`** — the implemented and validated attacks, split into
   those mounted directly from a single procedure and those that chain several
   procedures, each with the abused E1AP/F1AP procedure and the observed effect.
