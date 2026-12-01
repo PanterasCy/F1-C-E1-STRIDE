@@ -38,12 +38,13 @@ request, so the CU-UP is exhausted sooner than the paper's ~57 s canonical run (
 per request, contexts never released, until the container's memory cap is reached).
 
 ### `cucp-relay.mp4` — CU-CP relay / F1-U MitM (§6.3)
-The video shows the phone's screen mirrored on the host. For the first ~20 s we see
-normal operation: the phone connects to our 5G network and visits `gsma.com` as usual.
-We then clear the browsing cache, put the phone in airplane mode, and restart the
-network; roughly 1 min in, the phone visits `gsma.com` again and we launch the attack,
-so instead of the real site it is redirected to our malicious server, which serves
-`3gpp.org` content while the address bar still reads `gsma.com`.
+The video shows the phone's screen mirrored on the host. The relay is inserted at
+startup, so the phone's user-plane traffic is redirected through it from the start —
+but no manipulation is applied yet: for the first ~20 s the relay forwards the traffic
+unmodified and the phone visits `gsma.com` as usual. We then launch the manipulation
+logic live (nothing is restarted and the phone stays connected throughout), so when
+the phone visits `gsma.com` again it is redirected to our malicious server, which
+serves `3gpp.org` content while the address bar still reads `gsma.com`.
 
 ### `radio-relay-detailed.mp4` — Radio relay / plane-segmentation bypass (§8)
 The video shows the two srsUEs' traffic captured over N3, with their ICMP traffic
